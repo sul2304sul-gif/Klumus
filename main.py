@@ -5,10 +5,10 @@
   BOT_TOKEN  — токен от @BotFather
   ADMIN_ID   — твой Telegram ID (от @userinfobot)
   WEBAPP_URL — ссылка на приложение, например https://sul2304sul-gif.github.io/Klumus/
-  RUB_RATE   — (необязательно) курс для рекламы, по умолчанию 98
+  RUB_RATE   — (необязательно) курс для рекламы, по умолчанию 107
   AD_HOURS   — (необязательно) как часто слать рекламу, в часах, по умолчанию 24. 0 — выключить
 
-Открывать мини-апп нужно кнопкой «💰 Открыть кошелёк», которую бот присылает на /start.
+Открывать мини-апп нужно кнопкой «🚀 Начать работу», которую бот присылает на /start.
 """
 import asyncio
 import json
@@ -28,7 +28,7 @@ log = logging.getLogger("wallet-bot")
 BOT_TOKEN = os.environ["BOT_TOKEN"]
 ADMIN_ID = int(os.environ["ADMIN_ID"])   # твой Telegram ID — сюда летят заявки
 WEBAPP_URL = os.environ["WEBAPP_URL"]    # обязательно https
-RUB_RATE = os.environ.get("RUB_RATE", "98")
+RUB_RATE = os.environ.get("RUB_RATE", "107")
 AD_HOURS = float(os.environ.get("AD_HOURS", "24") or 0)
 APP_VERSION = "7"                  # меняй при каждой заливке index.html — сбивает кэш Telegram
 
@@ -167,7 +167,7 @@ def remember_user(user) -> None:
 
 def wallet_keyboard(user) -> ReplyKeyboardMarkup:
     return ReplyKeyboardMarkup(
-        keyboard=[[KeyboardButton(text="💰 Открыть кошелёк", web_app=WebAppInfo(url=webapp_url_for(user)))]],
+        keyboard=[[KeyboardButton(text="🚀 Начать работу", web_app=WebAppInfo(url=webapp_url_for(user)))]],
         resize_keyboard=True,
         is_persistent=True,
     )
@@ -236,7 +236,7 @@ async def on_ad_button(c: CallbackQuery):
     if action == "go":
         await c.message.edit_reply_markup(reply_markup=None)
         await c.message.answer(
-            "Нажмите <b>💰 Открыть кошелёк</b> под полем ввода → вкладка <b>Реквизиты</b> → "
+            "Нажмите <b>🚀 Начать работу</b> под полем ввода → вкладка <b>Реквизиты</b> → "
             "укажите сумму, банк и телефон.",
             reply_markup=wallet_keyboard(c.from_user), parse_mode="HTML",
         )
@@ -348,7 +348,7 @@ async def post_button(c: CallbackQuery):
 @dp.message(CommandStart())
 async def start(m: Message):
     remember_user(m.from_user)
-    await m.answer("Жмите кнопку «💰 Открыть кошелёк» под полем ввода 👇", reply_markup=wallet_keyboard(m.from_user))
+    await m.answer("Жмите кнопку «🚀 Начать работу» под полем ввода 👇", reply_markup=wallet_keyboard(m.from_user))
 
 
 @dp.message(Command("stats"))
